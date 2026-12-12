@@ -1,0 +1,34 @@
+{
+  "name": "rabbit-hole",
+  "displayName": "Rabbit Hole",
+  "version": "0.1.0",
+  "description": "Go deeper, not just further. Neurosymbolic active-retrieval and evidence-synthesis engine with prerequisite DAGs, FTS5 BM25 + RRF, span-anchored EvidenceClusters, and Expected Information Gain pruning.",
+  "author": {
+    "name": "Himanshu Tripathi",
+    "url": "https://github.com/himanshu5trpth"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/himanshu5trpth/rabbit-hole",
+  "repository": "https://github.com/himanshu5trpth/rabbit-hole",
+  "keywords": [
+    "neurosymbolic-ai",
+    "active-retrieval",
+    "evidence-synthesis",
+    "literature-review",
+    "mcp",
+    "json-ld"
+  ],
+  "skills": [
+    "./skills/rabbit",
+    "./skills/rabbit-hole"
+  ],
+  "mcpServers": {
+    "rabbit-hole": {
+      "command": "python3",
+      "args": ["-m", "rabbit_cli", "mcp"],
+      "env": {
+        "PYTHONPATH": "src"
+      }
+    }
+  }
+}

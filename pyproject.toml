@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rabbit-hole"
+version = "0.1.0"
+description = "Go deeper, not just further. Neurosymbolic active-retrieval and evidence-synthesis engine."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Himanshu Tripathi" }]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+rabbit = "rabbit_cli:main"
+rabbit-hole = "rabbit_cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["rabbit_cli"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

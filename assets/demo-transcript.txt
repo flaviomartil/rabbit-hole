@@ -1,0 +1,81 @@
+$ rabbit --no-color doctor
+Rabbit Hole Doctor v0.1.0
+  Corpus     : 24 abstracts indexed
+  SQLite FTS5: enabled
+  Policy     : read-only default + SHA-256 ActionIntent + path containment
+  Verdict    : All tunnels clear. Ready to dig.
+
+$ rabbit --no-color demo
+[1;35mRABBIT HOLE // burrow-19ea58d2ce[0m
+[2mGo deeper, not just further. (Unlike most literature reviews.)[0m
+Question : Does sparse neurosymbolic retrieval improve factual precision without latency regression across hardware and clinical cohort regimes?
+Budget   : 4/4 hops | 8/8 queries | Halt: [36mbudget_limit_reached[0m
+Moderators: [33mmemory-bandwidth, cohort-acuity, determinism, vocabulary-drift, dag-decomposition, regime-conditioning, date-cutoff, inclusion-criteria[0m
+
+[1;36m[Burrow Map DAG][0m
+  Q1 [32m[EXPLORED ][0m (deps=root, EIG=0.900, novelty=1.00) Baseline mechanism & primary evidence for: Does sparse neurosymbolic retrieval improve factual precision without latency regression across hardware and clinical cohort regimes?
+  Q2 [32m[EXPLORED ][0m (deps=Q1, EIG=0.768, novelty=0.88) Which hardware or cohort regimes produce conflicting outcomes?
+  Q3 [32m[EXPLORED ][0m (deps=Q2, EIG=0.481, novelty=0.79) What moderating variable explains the observed contradiction across regimes?
+  Q4 [31m[FRONTIER ][0m (deps=Q2, EIG=0.054, novelty=0.34) Are secondary workshop/preprint echoes adding new moderators or duplicating Q2?
+  Q5 [32m[EXPLORED ][0m (deps=Q1, EIG=0.291, novelty=0.99) Do retracted studies or pre-cutoff assays distort the synthesized conclusion?
+
+[1;36m[Evidence Clusters][0m
+  CL-Q1-01 (supporting, conf=0.92, memory-bandwidth @ edge-npu-8gb)
+    -> 2% while adding only 18ms median latency because index lookups stay L2-resident when memory bandwidth exceeds 68 GB/s.
+  CL-Q1-02 (supporting, conf=0.90, cohort-acuity @ icu-adult-cohort)
+    -> Multi-center ICU trials showed contradictory false-alarm rates for retrieval-augmented sepsis alerts until stratified by cohort acuity.
+  CL-Q1-03 (contrasting, conf=0.89, memory-bandwidth @ legacy-cpu-4gb)
+    -> On 4GB dual-core laptops with 21 GB/s DDR3 bandwidth, dense reranking plus symbolic graph traversal increased tail latency by 3.
+  CL-Q1-04 (supporting, conf=0.91, determinism @ local-sqlite-fts5)
+    -> SQLite FTS5 with BM25 weighting delivers deterministic, zero-dependency local search across tens of thousands of abstracts in under 2 milliseconds per query.
+  CL-Q1-05 (supporting, conf=0.90, vocabulary-drift @ multi-domain-corpus)
+    -> 8% on interdisciplinary queries where terminology drifts between clinical and hardware engineering papers.
+  CL-Q2-01 (supporting, conf=0.90, dag-decomposition @ budgeted-dag-search)
+    -> Decomposing broad questions into prerequisite subquestions forces explicit checks for hardware regime, cohort acuity, and date cutoffs before aggregating outcomes.
+  CL-Q2-02 (supporting, conf=0.92, memory-bandwidth @ edge-npu-8gb) [near-dup of CL-Q1-01]
+    -> 2% while adding only 18ms median latency because index lookups stay L2-resident when memory bandwidth exceeds 68 GB/s.
+  CL-Q2-03 (contrasting, conf=0.90, regime-conditioning @ multi-regime-synthesis)
+    -> Simple vote counting across 20 papers produced a 50-50 tie because half tested on 8GB edge NPUs and half on 4GB legacy CPUs.
+  CL-Q2-04 (supporting, conf=0.90, regime-conditioning @ multi-regime-synthesis)
+    -> Representing findings as condition-bound hyperedges prevents false consensus by keeping edge-hardware results separate from datacenter H100 benchmarks and highlighting the exact moderating variable that explains the split.
+  CL-Q2-05 (conditional, conf=0.90, cohort-acuity @ pediatric-cohort)
+    -> Conditioning evidence clusters on age and cohort acuity restored calibration slope to 0.
+  CL-Q3-01 (supporting, conf=0.91, memory-bandwidth @ edge-npu-8gb) [near-dup of CL-Q1-01]
+    -> 2% while adding only 18ms median latency because index lookups stay L2-resident when memory bandwidth exceeds 68 GB/s.
+  CL-Q3-02 (supporting, conf=0.90, cohort-acuity @ icu-adult-cohort) [near-dup of CL-Q1-02]
+    -> Multi-center ICU trials showed contradictory false-alarm rates for retrieval-augmented sepsis alerts until stratified by cohort acuity.
+  CL-Q3-03 (contrasting, conf=0.91, memory-bandwidth @ legacy-cpu-4gb)
+    -> Memory bandwidth bottlenecks, rather than model parameter count, explained 78% of the observed variance in end-to-end query time.
+  CL-Q3-04 (conditional, conf=0.92, cohort-acuity @ pediatric-cohort) [near-dup of CL-Q2-05]
+    -> Conditioning evidence clusters on age and cohort acuity restored calibration slope to 0.
+  CL-Q3-05 (contrasting, conf=0.90, cohort-acuity @ ward-low-acuity)
+    -> Cohort acuity and baseline prevalence act as the primary moderating variables.
+  CL-Q5-01 (contrasting, conf=0.92, date-cutoff @ legacy-assay-pre2018)
+    -> Including pre-2018 mass-spectrometry abstracts without explicit date-exclusion rules introduced systematic calibration bias.
+  CL-Q5-02 (supporting, conf=0.91, inclusion-criteria @ systematic-review)
+    -> Recording unsearched exclusions alongside verified quotes lets downstream reviewers audit exactly which date ranges, domains, and retracted records were filtered out.
+  CL-Q5-03 (excluded, conf=0.00, none-reported @ unstratified-mixed) [retracted_excluded=2]
+    -> All retrieved records in regime 'unstratified-mixed' were retracted and excluded.
+  CL-Q5-04 (contrasting, conf=0.90, cohort-acuity @ ward-low-acuity)
+    -> When deployed in general medical wards with low baseline sepsis prevalence, unpruned literature retrieval triggered 2.
+
+[1;36m[Dead End Detector & Decisions][0m
+  Hop 1: expand -> Selected Q1 with highest EIG=0.900 (novelty=1.00, gap=0.90).
+  Hop 2: expand -> Selected Q2 with highest EIG=0.768 (novelty=0.88, gap=0.92).
+  Hop 3: expand -> Selected Q3 with highest EIG=0.481 (novelty=0.79, gap=0.69).
+  Hop 4: expand -> Selected Q5 with highest EIG=0.291 (novelty=0.99, gap=0.36).
+  Hop 5: halt_budget -> Budget limit reached (4/4 hops, 8/8 queries).
+
+[1;36m[Unsearched Exclusions][0m
+  - date<2020 (pre-window assays excluded)
+  - retracted:DOC-18 (10.1001/jamanetworkopen.2023.44812)
+  - retracted:DOC-06 (10.1016/j.jbi.2024.104590)
+
+[1;36m[Next Highest-Gain Questions][0m
+  - Q4 (status=frontier, EIG=0.054): Are secondary workshop/preprint echoes adding new moderators or duplicating Q2?
+
+$ rabbit --no-color verify
+Verification for burrow-19ea58d2ce: PASS
+  Span checks          : 20 checked, 0 failed
+  Retracted isolation  : 0 leaks
+  Moderators uncovered : memory-bandwidth, cohort-acuity, determinism, vocabulary-drift, dag-decomposition, regime-conditioning, date-cutoff, inclusion-criteria

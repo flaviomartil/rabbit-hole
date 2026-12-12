@@ -1,0 +1,16 @@
+{
+  "name": "rabbit-hole-marketplace",
+  "owner": {
+    "name": "Himanshu Tripathi",
+    "url": "https://github.com/himanshu5trpth"
+  },
+  "plugins": [
+    {
+      "name": "rabbit-hole",
+      "source": "./",
+      "description": "Go deeper, not just further. Neurosymbolic active-retrieval and evidence-synthesis engine.",
+      "version": "0.1.0",
+      "category": "research"
+    }
+  ]
+}

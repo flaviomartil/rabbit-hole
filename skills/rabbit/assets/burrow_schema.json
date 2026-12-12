@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Rabbit Hole BurrowState",
+  "type": "object",
+  "required": [
+    "run_id",
+    "question",
+    "budget_hops",
+    "budget_queries",
+    "subquestions",
+    "clusters",
+    "decisions"
+  ],
+  "properties": {
+    "run_id": { "type": "string" },
+    "question": { "type": "string" },
+    "halted_reason": { "type": "string" },
+    "moderating_variables": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "unsearched_exclusions": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}
